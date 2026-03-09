@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration Form</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:25px;
+border-radius:10px;
+width:320px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+}
+
+input, select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#007BFF;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h2>Registration Form</h2>
+
+<form id="registerForm">
+
+<input type="text" id="fullname" placeholder="Full Name" required>
+
+<input type="email" id="email" placeholder="Email" required>
+
+<input type="text" id="phone" placeholder="Phone Number" required>
+
+<label>Country</label>
+
+<select id="country" required>
+
+<option value="">Select Country</option>
+
+<option>Cameroon</option>
+<option>Nigeria</option>
+<option>Ghana</option>
+<option>Kenya</option>
+<option>South Africa</option>
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Canada</option>
+<option>Germany</option>
+<option>France</option>
+<option>India</option>
+<option>China</option>
+<option>Brazil</option>
+<option>Australia</option>
+<option>Japan</option>
+
+</select>
+
+<label>Gender</label>
+
+<select id="gender">
+
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+
+</select>
+
+<input type="text" id="username" placeholder="Username" required>
+
+<input type="password" id="password" placeholder="Password" required>
+
+<button type="submit">Register</button>
+
+</form>
+
+</div>
+
+
+<script>
+
+document.getElementById("registerForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let fullName = document.getElementById("fullname").value;
+let email = document.getElementById("email").value;
+let phone = document.getElementById("phone").value;
+let country = document.getElementById("country").value;
+let gender = document.getElementById("gender").value;
+let username = document.getElementById("username").value;
+
+let newPage = window.open("", "_blank");
+
+newPage.document.write(`
+
+<h1>Registration Successful</h1>
+
+<h3>User Information</h3>
+
+<p><b>Full Name:</b> ${fullName}</p>
+
+<p><b>Email:</b> ${email}</p>
+
+<p><b>Phone Number:</b> ${phone}</p>
+
+<p><b>Country:</b> ${country}</p>
+
+<p><b>Gender:</b> ${gender}</p>
+
+<p><b>Username:</b> ${username}</p>
+
+`);
+
+});
+
+</script>
+
+</body>
+
+</html>
